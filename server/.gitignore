@@ -1,0 +1,47 @@
+# =========================================
+# MeTube Backend (server/) .gitignore
+# =========================================
+
+# Environment & Secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+*.local
+
+# Private Keys, Certificates & Cloud Credentials
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+*credentials*.json
+*service-account*.json
+
+# Dependencies
+node_modules/
+
+# Local Uploads & Temporary Media Processing
+uploads/
+public/temp/
+tmp/
+temp/
+
+# Database Dumps & Local DB Files
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+dump/
+backups/
+
+# Logs, Runtime PIDs & Coverage
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+pids/
+*.pid
+coverage/
+
