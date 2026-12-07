@@ -3,6 +3,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import healthRoutes from "./routes/health.routes.js";
 import authRoutes from "./routes/auth.routes.js";
+import driveRoutes from "./routes/drive.routes.js";
 import { notFoundHandler, errorHandler } from "./middlewares/error.middleware.js";
 
 const app = express();
@@ -24,6 +25,7 @@ app.use(cookieParser());
 app.use("/api/health", healthRoutes);
 app.use("/api/v1/health", healthRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/drive", driveRoutes);
 
 // Error handling middlewares
 app.use(notFoundHandler);

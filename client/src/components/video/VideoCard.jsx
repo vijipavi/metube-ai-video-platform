@@ -4,17 +4,27 @@ import {
   Check,
   CheckCircle2,
   Clock,
+  Film,
+  HardDrive,
   ListVideo,
   MoreVertical,
+  Music,
   Play,
   Share2,
 } from "lucide-react";
+import { prefetchDriveMedia } from "../../api/driveApi.js";
 
 function VideoCard({ video, variant = "grid", actionSlot = null }) {
   const [watchLater, setWatchLater] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [imgError, setImgError] = useState(false);
   const menuRef = useRef(null);
   const isHorizontal = variant === "horizontal";
+  const isAudio = video.mediaType === "audio";
+
+  useEffect(() => {
+    setImgError(false);
+  }, [video.thumbnail]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -34,8 +44,20 @@ function VideoCard({ video, variant = "grid", actionSlot = null }) {
     setMenuOpen(false);
   };
 
+  const watchRoute = `/watch/${video.id}`;
+  const linkState = video.source === "drive" ? { video } : undefined;
+
+  const triggerPrefetch = () => {
+    if (video.source === "drive" && video.driveFileId) {
+      prefetchDriveMedia(video.driveFileId);
+    }
+  };
+
   return (
     <article
+      onMouseEnter={triggerPrefetch}
+      onMouseDown={triggerPrefetch}
+      onTouchStart={triggerPrefetch}
       className={`group rounded-xl transition-colors duration-200 ${
         isHorizontal
           ? "flex flex-col sm:flex-row gap-4 p-2 hover:bg-[#272727]/40"
@@ -44,17 +66,58 @@ function VideoCard({ video, variant = "grid", actionSlot = null }) {
     >
       {/* Thumbnail */}
       <Link
-        to={`/watch/${video.id}`}
+        to={watchRoute}
+        state={linkState}
         className={`relative block overflow-hidden rounded-xl bg-[#272727] ${
           isHorizontal ? "w-full sm:w-64 md:w-72 shrink-0 aspect-video" : "w-full aspect-video"
         }`}
       >
-        <img
-          src={video.thumbnail}
-          alt={video.title}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-        />
+        {video.thumbnail && !imgError ? (
+          video.isAlbumArt ? (
+            <div className="relative h-full w-full overflow-hidden bg-[#141414]">
+              <img
+                src={video.thumbnail}
+                alt=""
+                aria-hidden="true"
+                className="h-full w-full scale-125 object-cover blur-xl opacity-55 brightness-75"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20" />
+              <div className="relative z-10 flex h-full w-full items-center justify-center p-3">
+                <img
+                  src={video.thumbnail}
+                  alt={video.title}
+                  loading="lazy"
+                  onError={() => setImgError(true)}
+                  className="h-full aspect-square rounded-lg object-cover shadow-2xl ring-1 ring-white/15 transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+            </div>
+          ) : (
+            <img
+              src={video.thumbnail}
+              alt={video.title}
+              loading="lazy"
+              onError={() => setImgError(true)}
+              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+          )
+        ) : isAudio ? (
+          <div className="relative flex h-full w-full flex-col items-center justify-center gap-2.5 bg-gradient-to-br from-[#2a0a18] via-[#171226] to-[#0f172a] p-4 text-center">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-500/20 border border-rose-500/30 text-rose-400 shadow-lg">
+              <Music className="h-7 w-7" />
+            </div>
+            <p className="line-clamp-1 max-w-[85%] text-xs font-medium text-zinc-200">
+              {video.title}
+            </p>
+          </div>
+        ) : (
+          <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-zinc-800 via-zinc-900 to-black text-zinc-400">
+            <Film className="h-9 w-9 text-zinc-500" />
+            <span className="text-xs font-medium text-zinc-400">
+              {video.source === "drive" ? "Google Drive Video" : "Preview"}
+            </span>
+          </div>
+        )}
 
         {/* Subtle hover vignette + centered play cue */}
         <div className="pointer-events-none absolute inset-0 bg-black/15 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
@@ -63,6 +126,14 @@ function VideoCard({ video, variant = "grid", actionSlot = null }) {
           </span>
         </div>
 
+        {/* Source Badge for Google Drive Media */}
+        {video.source === "drive" && (
+          <span className="absolute left-2 top-2 z-20 inline-flex items-center gap-1 rounded-md bg-black/75 backdrop-blur-xs px-2 py-0.5 text-[11px] font-medium text-emerald-300 border border-emerald-500/30">
+            {isAudio ? <Music className="h-3 w-3" /> : <HardDrive className="h-3 w-3" />}
+            {isAudio ? "Audio" : "Drive"}
+          </span>
+        )}
+
         {/* Quick Hover Watch Later Button (non-sponsored cards) */}
         {!video.isSponsored && (
           <button
@@ -70,7 +141,7 @@ function VideoCard({ video, variant = "grid", actionSlot = null }) {
             onClick={handleToggleWatchLater}
             title={watchLater ? "Saved to Watch Later" : "Watch later"}
             aria-label={watchLater ? "Saved to Watch Later" : "Watch later"}
-            className={`absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-md bg-black/80 text-white transition-opacity duration-150 cursor-pointer ${
+            className={`absolute right-2 top-2 z-20 flex h-7 w-7 items-center justify-center rounded-md bg-black/80 text-white transition-opacity duration-150 cursor-pointer ${
               watchLater
                 ? "opacity-100 text-emerald-400"
                 : "opacity-0 group-hover:opacity-100 hover:bg-black"
@@ -80,10 +151,10 @@ function VideoCard({ video, variant = "grid", actionSlot = null }) {
           </button>
         )}
 
-        {/* Bottom-right Duration / Mix / Live badge (skipped when thumbnail already includes it) */}
+        {/* Bottom-right Duration / Mix / Live badge */}
         {!video.hasBuiltInBadge && (
           <span
-            className={`absolute bottom-2 right-2 inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs font-medium text-white ${
+            className={`absolute bottom-2 right-2 z-20 inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs font-medium text-white ${
               video.isLive ? "bg-[#cc0000]" : "bg-black/80"
             }`}
           >
@@ -122,7 +193,8 @@ function VideoCard({ video, variant = "grid", actionSlot = null }) {
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-1">
             <Link
-              to={`/watch/${video.id}`}
+              to={watchRoute}
+              state={linkState}
               className="line-clamp-2 text-[15px] font-medium text-[#f1f1f1] group-hover:text-white leading-snug"
             >
               {video.title}
@@ -191,13 +263,13 @@ function VideoCard({ video, variant = "grid", actionSlot = null }) {
               </p>
               <div className="grid grid-cols-2 gap-2.5">
                 <Link
-                  to={`/watch/${video.id}`}
+                  to={watchRoute}
                   className="rounded-full bg-[#272727] py-2 text-center text-sm font-medium text-[#f1f1f1] hover:bg-[#3f3f3f] transition-colors"
                 >
                   Watch
                 </Link>
                 <Link
-                  to={`/watch/${video.id}`}
+                  to={watchRoute}
                   className="rounded-full bg-[#f1f1f1] py-2 text-center text-sm font-medium text-[#0f0f0f] hover:bg-white transition-colors"
                 >
                   Visit site

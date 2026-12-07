@@ -4,36 +4,15 @@ import thumb3 from "../assets/thumbnails/thumb-3.jpg";
 import thumb4 from "../assets/thumbnails/thumb-4.jpg";
 import thumb5 from "../assets/thumbnails/thumb-5.jpg";
 import thumb6 from "../assets/thumbnails/thumb-6.jpg";
+import thumb7 from "../assets/thumbnails/thumb-7.jpg";
+import thumb8 from "../assets/thumbnails/thumb-8.jpg";
+import thumb9 from "../assets/thumbnails/thumb-9.jpg";
 import avatar1 from "../assets/thumbnails/avatar-1.jpg";
 import avatar2 from "../assets/thumbnails/avatar-2.jpg";
 
-/**
- * Fallback SVG data URI generator for secondary catalog items.
- */
-const makeThumbnail = (title, accentFrom, accentTo, tag) => {
-  const safeTitle = title.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const safeTag = tag.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
-      <defs>
-        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="${accentFrom}" />
-          <stop offset="100%" stop-color="${accentTo}" />
-        </linearGradient>
-      </defs>
-      <rect width="640" height="360" fill="url(#bg)" />
-      <rect x="36" y="34" rx="8" ry="8" width="136" height="28" fill="#000000" fill-opacity="0.45" />
-      <text x="104" y="53" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">${safeTag}</text>
-      <text x="36" y="290" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#ffffff">${safeTitle.slice(0, 34)}</text>
-      <rect x="36" y="310" width="76" height="4" rx="2" fill="#ff0000" />
-    </svg>
-  `.trim();
-
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-};
-
 export const CATEGORIES = [
   "All",
+  "Google Drive",
   "Music",
   "APIs",
   "Intelligence",
@@ -74,7 +53,6 @@ export const SAMPLE_VIDEOS = [
     category: "APIs",
     aiIndexed: true,
     isSponsored: true,
-    hasBuiltInBadge: true,
     channel: {
       name: "Sponsored • Qoder",
       handle: "@qoder",
@@ -98,12 +76,11 @@ export const SAMPLE_VIDEOS = [
       "Complete tier-list comparison of CrewAI, n8n, AutoGen, and LangGraph for real-world agentic AI workflows explained in Tamil.",
     thumbnail: thumb2,
     duration: "29:48",
-    views: "3.3K",
+    views: "3.3K views",
     viewsCount: 3300,
     uploadedAt: "11h ago",
     category: "Intelligence",
     aiIndexed: true,
-    hasBuiltInBadge: true,
     channel: {
       name: "AI Coach John (Tamil)",
       handle: "@aicoachjohn",
@@ -135,7 +112,6 @@ export const SAMPLE_VIDEOS = [
     category: "Mixes",
     aiIndexed: false,
     isMix: true,
-    hasBuiltInBadge: true,
     hideAvatar: true,
     subtitleOverride: "Sai Abhyankkar, Murugan songs, Ghibran, Gold Devaraj, and more",
     footerLabel: "Playlist",
@@ -167,7 +143,6 @@ export const SAMPLE_VIDEOS = [
     category: "Live",
     aiIndexed: false,
     isLive: true,
-    hasBuiltInBadge: true,
     channel: {
       name: "Kanda Shasti Kavasam",
       handle: "@devotionallive",
@@ -192,7 +167,6 @@ export const SAMPLE_VIDEOS = [
     uploadedAt: "2 days ago",
     category: "Intelligence",
     aiIndexed: true,
-    hasBuiltInBadge: true,
     channel: {
       name: "TechPulse AI",
       handle: "@techpulseai",
@@ -211,8 +185,7 @@ export const SAMPLE_VIDEOS = [
   {
     id: "vid-6",
     title: "Usure Needhan Pulla - Video Song | Mandaadi | Tamil Cinema",
-    description:
-      "Official 4K video song Usure Needhan Pulla from Mandaadi.",
+    description: "Official 4K video song Usure Needhan Pulla from Mandaadi.",
     thumbnail: thumb6,
     duration: "4:16",
     views: "1.2M views",
@@ -220,7 +193,6 @@ export const SAMPLE_VIDEOS = [
     uploadedAt: "5 days ago",
     category: "Tamil Cinema",
     aiIndexed: false,
-    hasBuiltInBadge: true,
     channel: {
       name: "Think Music India",
       handle: "@thinkmusic",
@@ -238,7 +210,7 @@ export const SAMPLE_VIDEOS = [
     title: "Building Production RAG Pipelines with FastAPI & Vector Search",
     description:
       "A complete walkthrough of chunking strategies, dense embeddings, hybrid retrieval, and streaming LLM responses.",
-    thumbnail: makeThumbnail("Production RAG Pipelines", "#1e1b4b", "#881337", "APIS & AI"),
+    thumbnail: thumb7,
     duration: "24:18",
     views: "184K views",
     viewsCount: 184200,
@@ -265,7 +237,7 @@ export const SAMPLE_VIDEOS = [
     title: "Data Analysis with Python & DuckDB at 100M Rows",
     description:
       "Benchmarking DuckDB and Polars for interactive local analytics on large parquet datasets.",
-    thumbnail: makeThumbnail("Data Analysis at 100M Rows", "#0f172a", "#0369a1", "DATA ANALYSIS"),
+    thumbnail: thumb8,
     duration: "19:35",
     views: "76K views",
     viewsCount: 76000,
@@ -289,7 +261,7 @@ export const SAMPLE_VIDEOS = [
     title: "Late Night Synthwave Mix for Deep Focus Coding",
     description:
       "90 minutes of ambient analog synth textures designed for uninterrupted programming.",
-    thumbnail: makeThumbnail("Midnight Synthwave Focus", "#4c1d95", "#be123c", "MUSIC"),
+    thumbnail: thumb9,
     duration: "1:28:12",
     views: "418K views",
     viewsCount: 418000,
